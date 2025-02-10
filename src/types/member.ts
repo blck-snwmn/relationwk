@@ -3,7 +3,9 @@ export interface Member {
     name: string;
 }
 
-export type RelationType = 'collab' | 'unit' | 'generation' | 'oshi';
+export const RELATION_TYPES = ['collab', 'unit', 'generation', 'oshi'] as const;
+
+export type RelationType = typeof RELATION_TYPES[number];
 
 export interface Relationship {
     source: string; // member id
