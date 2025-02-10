@@ -65,16 +65,11 @@ export function RelationshipGraph({ selectedMemberId }: { selectedMemberId: stri
     // エッジの作成
     const edges: Edge[] = [];
     relationshipGroups.forEach(({ member, relations }, otherId) => {
-        const centerHandle = `handle-${centerHandles.get(otherId)}`;
         relations.forEach((rel, i) => {
-            // 関連ノード側のエッジ接続点は、複数エッジの場合オフセットを付与
-            const targetHandle = relations.length > 1 ? `target-${member.id}-${i}` : `target-${member.id}`;
             edges.push({
                 id: `${rel.source}-${rel.target}-${i}`,
                 source: selectedMemberId,
                 target: member.id,
-                sourceHandle: centerHandle,
-                targetHandle,
                 label: rel.type,
                 type: 'default',
             });
