@@ -1,5 +1,5 @@
-import ReactFlow, { Node, Edge } from 'reactflow';
-import 'reactflow/dist/style.css';
+import  {ReactFlow, Node, Edge } from '@xyflow/react';
+import '@xyflow/react/dist/style.css';
 import { Member, Relationship } from '@/types/member';
 import { getMemberById, getMemberRelationships } from '@/lib/member';
 
@@ -86,6 +86,7 @@ export function RelationshipGraph({ selectedMemberId }: { selectedMemberId: stri
             <ReactFlow
                 nodes={nodes}
                 edges={edges}
+                colorMode='dark'
                 fitView
             />
         </div>
