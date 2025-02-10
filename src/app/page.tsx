@@ -12,7 +12,7 @@ export default function Home() {
 
   return (
     <div className="">
-      <main className="p-10">
+      <main className="p-5">
         <div className="">
           <h1 className="text-4xl font-bold mb-8">メンバー関係性マップ</h1>
           <div className="mb-8">
