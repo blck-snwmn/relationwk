@@ -54,7 +54,7 @@ export function CenterNode({ data }: { data: CenterNodeData }) {
     }
 
     return (
-        <div className="px-4 py-2 shadow-md rounded-md bg-indigo-600 border-2 border-indigo-800 min-w-[100px] min-h-[100px] flex items-center justify-center relative">
+        <div className="px-2 py-1 rounded-md bg-blue-800 border-2 border-indigo-800 min-w-[150px]">
             {handles}
             <div className="text-white font-bold">{data.label}</div>
         </div>
@@ -75,7 +75,7 @@ export function RelatedNode({ data }: { data: RelatedNodeData }) {
     }
 
     return (
-        <div className="px-4 py-2 shadow-md rounded-md bg-gray-700 border-2 border-gray-600 min-w-[150px]">
+        <div className="px-2 py-1 rounded-md bg-gray-700 border-2 border-gray-600 min-w-[150px]">
             <Handle
                 type="target"
                 position={handlePosition}

@@ -92,6 +92,7 @@ export function RelationshipGraph({ selectedMemberId }: { selectedMemberId: stri
                 nodes={nodes}
                 edges={edges}
                 nodeTypes={nodeTypes}
+                colorMode='dark'
                 fitView
             />
         </div>
