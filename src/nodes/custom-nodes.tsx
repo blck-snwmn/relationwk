@@ -14,17 +14,34 @@ interface RelatedNodeData {
 
 export function CenterNode({ data }: { data: CenterNodeData }) {
     const handles = [];
+    const radius = 50;
+
     for (let i = 0; i < data.numConnections; i++) {
         const angle = (i * 2 * Math.PI) / data.numConnections;
-        const radius = 50;
+        // ハンドルの円周上の位置を計算
         const x = 50 + radius * Math.cos(angle);
         const y = 50 + radius * Math.sin(angle);
+
+        // ハンドルの方向を決定
+        // 円周上の位置から、どの方向（上下左右）に近いかを計算
+        const normalizedX = Math.cos(angle);
+        const normalizedY = Math.sin(angle);
+        let position = Position.Bottom;
+
+        if (Math.abs(normalizedX) > Math.abs(normalizedY)) {
+            // x座標の絶対値が大きい場合は左右
+            position = normalizedX > 0 ? Position.Right : Position.Left;
+        } else {
+            // y座標の絶対値が大きい場合は上下
+            position = normalizedY > 0 ? Position.Bottom : Position.Top;
+        }
+
         handles.push(
             <Handle
                 key={i}
                 id={`handle-${i}`}
                 type="source"
-                position={Position.Top}
+                position={position}
                 style={{
                     position: 'absolute',
                     left: `${x}%`,
