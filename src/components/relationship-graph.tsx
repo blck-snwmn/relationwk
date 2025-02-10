@@ -1,7 +1,13 @@
-import  {ReactFlow, Node, Edge } from '@xyflow/react';
+import { ReactFlow, Node, Edge } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
 import { Member, Relationship } from '@/types/member';
 import { getMemberById, getMemberRelationships } from '@/lib/member';
+import { CenterNode, RelatedNode } from '@/nodes/custom-nodes';
+
+const nodeTypes = {
+    centerNode: CenterNode,
+    relatedNode: RelatedNode,
+} as const;
 
 export function RelationshipGraph({ selectedMemberId }: { selectedMemberId: string | null }) {
     if (!selectedMemberId) return null;
@@ -27,51 +33,55 @@ export function RelationshipGraph({ selectedMemberId }: { selectedMemberId: stri
     // 中心ノードと関連ノードの生成
     let handleCounter = 0;
     const centerHandles = new Map<string, number>();
-    const relatedNodes: Node[] = [];
+    const nodes: Node[] = [];
     const groupsArr = Array.from(relationshipGroups.entries());
-    groupsArr.forEach(([otherId, { member, relations }], index, arr) => {
-        // 中心ノードの接続handleは1対1なのでhandleを1件ずつ用意
+    
+    // 中心ノードの追加
+    nodes.push({
+        id: centerMember.id,
+        position: { x: 250, y: 250 },
+        data: { 
+            label: centerMember.name,
+            numConnections: groupsArr.length,
+        },
+        type: 'centerNode',
+    });
+
+    // 関連ノードの追加
+    groupsArr.forEach(([otherId, { member, relations }], index) => {
         centerHandles.set(otherId, handleCounter++);
-        // 円形レイアウト
-        const angle = (index * 2 * Math.PI) / arr.length;
+        const angle = (index * 2 * Math.PI) / groupsArr.length;
         const radius = 200;
         const x = 250 + radius * Math.cos(angle);
         const y = 250 + radius * Math.sin(angle);
-        relatedNodes.push({
+        
+        nodes.push({
             id: member.id,
             position: { x, y },
             data: { 
                 label: member.name,
-                // 複数関係性の場合、すべてのtypeを表示
                 relationTypes: relations.map(r => r.type),
+                xPos: x,
+                yPos: y,
             },
             type: 'relatedNode',
         });
     });
 
-    const nodes: Node[] = [
-        {
-            id: centerMember.id,
-            position: { x: 250, y: 250 },
-            data: { 
-                label: centerMember.name,
-                numConnections: groupsArr.length,
-            },
-            type: 'centerNode',
-        },
-        ...relatedNodes,
-    ];
-
     // エッジの作成
     const edges: Edge[] = [];
     relationshipGroups.forEach(({ member, relations }, otherId) => {
+        const handleId = centerHandles.get(otherId);
+        if (handleId === undefined) return;
+        
         relations.forEach((rel, i) => {
             edges.push({
                 id: `${rel.source}-${rel.target}-${i}`,
                 source: selectedMemberId,
                 target: member.id,
+                sourceHandle: `handle-${handleId}`,
                 label: rel.type,
-                type: 'default',
+                type: 'smoothstep',
             });
         });
     });
@@ -81,7 +91,7 @@ export function RelationshipGraph({ selectedMemberId }: { selectedMemberId: stri
             <ReactFlow
                 nodes={nodes}
                 edges={edges}
-                colorMode='dark'
+                nodeTypes={nodeTypes}
                 fitView
             />
         </div>
