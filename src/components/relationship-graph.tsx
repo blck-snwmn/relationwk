@@ -60,7 +60,7 @@ export function RelationshipGraph({ selectedMemberId }: { selectedMemberId: stri
             position: { x, y },
             data: { 
                 label: member.name,
-                relationTypes: relations.map(r => r.type),
+                relations: relations,
                 xPos: x,
                 yPos: y,
             },

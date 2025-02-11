@@ -1,3 +1,4 @@
+import { Relationship } from '@/types/member';
 import { Handle, NodeProps, Position } from '@xyflow/react';
 
 interface CenterNodeData {
@@ -7,7 +8,7 @@ interface CenterNodeData {
 
 interface RelatedNodeData {
     label: string;
-    relationTypes: string[];
+    relations: Relationship[];
     xPos: number;
     yPos: number;
 }
@@ -82,6 +83,16 @@ export function RelatedNode({ data }: { data: RelatedNodeData }) {
                 style={{ background: '#555' }}
             />
             <div className="text-white font-bold">{data.label}</div>
+            <div className="text-sm text-gray-400">
+                {data.relations.map((rel, index) => (
+                    <div key={index} className="mt-1">
+                        <span>{rel.type}</span>
+                        {rel.type === 'unit' && rel.metadata?.name && (
+                            <span className="ml-2 text-gray-500">({rel.metadata.name})</span>
+                        )}
+                    </div>
+                ))}
+            </div>
         </div>
     );
 }
