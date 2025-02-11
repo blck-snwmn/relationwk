@@ -5,7 +5,9 @@
 			"node_modules/*",
 			"*/build/*",
 			".wrangler/*",
-			"worker-configuration.d.ts"
+			".next/*",
+			"worker-configuration.d.ts",
+			"cloudflare-env.d.ts"
 		]
 	},
 	"organizeImports": {
