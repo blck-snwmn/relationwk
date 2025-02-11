@@ -80,7 +80,7 @@ export function RelationshipGraph({ selectedMemberId }: { selectedMemberId: stri
                 source: selectedMemberId,
                 target: member.id,
                 sourceHandle: `handle-${handleId}`,
-                label: rel.type,
+                // label: rel.type,
                 type: 'smoothstep',
             });
         });
