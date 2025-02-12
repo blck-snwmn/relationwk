@@ -23,17 +23,17 @@ export function RelationshipGraph({
 		string,
 		{ member: Member; relations: Relationship[] }
 	>();
-	relationships.forEach((rel) => {
+	for (const rel of relationships) {
 		const isSource = rel.source === selectedMemberId;
 		const otherId = isSource ? rel.target : rel.source;
 		const member = getMemberById(otherId);
-		if (!member) return;
+		if (!member) continue;
 		if (!relationshipGroups.has(otherId)) {
 			relationshipGroups.set(otherId, { member, relations: [rel] });
 		} else {
-			relationshipGroups.get(otherId)!.relations.push(rel);
+			relationshipGroups.get(otherId)?.relations.push(rel);
 		}
-	});
+	}
 
 	// 中心ノードと関連ノードの生成
 	let handleCounter = 0;

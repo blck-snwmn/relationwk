@@ -4,6 +4,7 @@
 		"ignore": [
 			"node_modules/*",
 			"*/build/*",
+			".open-next/*",
 			".wrangler/*",
 			".next/*",
 			"worker-configuration.d.ts",
