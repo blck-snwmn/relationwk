@@ -85,6 +85,7 @@ export function RelatedNode({ data }: { data: RelatedNodeData }) {
 			<div className="text-white font-bold">{data.label}</div>
 			<div className="text-sm text-gray-400">
 				{data.relations.map((rel, index) => (
+					// biome-ignore lint/suspicious/noArrayIndexKey: <explanation>
 					<div key={index} className="mt-1">
 						<span>{rel.type}</span>
 						{rel.type === "unit" && rel.metadata?.name && (
